@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AM Simulation - Communication Engineering</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Amplitude Modulation (AM) Simulation</h1>
+            <p class="student-info">CIE Activity by: <span class="highlight">Shivam Ambiulwade ECE A04</span></p>
+        </header>
+
+        <main>
+            <div class="grid-container">
+                <!-- Controls Panel -->
+                <div class="panel controls-panel">
+                    <h2>Signal Parameters</h2>
+
+                    <div class="control-group">
+                        <h3>Carrier Signal</h3>
+                        <div class="input-row">
+                            <label for="Ac">Amplitude (A<sub>c</sub>): <span id="Ac-val">10</span> V</label>
+                            <input type="range" id="Ac" min="1" max="20" step="0.5" value="10">
+                        </div>
+                        <div class="input-row">
+                            <label for="fc">Frequency (f<sub>c</sub>): <span id="fc-val">20</span> Hz</label>
+                            <input type="range" id="fc" min="10" max="100" step="1" value="20">
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <h3>Message Signal</h3>
+                        <div class="input-row">
+                            <label for="Am">Amplitude (A<sub>m</sub>): <span id="Am-val">5</span> V</label>
+                            <input type="range" id="Am" min="0" max="30" step="0.5" value="5">
+                        </div>
+                        <div class="input-row">
+                            <label for="fm">Frequency (f<sub>m</sub>): <span id="fm-val">2</span> Hz</label>
+                            <input type="range" id="fm" min="1" max="10" step="0.1" value="2">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Calculations Panel -->
+                <div class="panel calculations-panel">
+                    <h2>Calculations & Analysis</h2>
+                    <div class="calc-grid">
+                        <div class="calc-card">
+                            <h4>Modulation Index (m)</h4>
+                            <div class="value" id="calc-m">0.50</div>
+                            <div class="status" id="status-m">Under Modulated</div>
+                        </div>
+                        <div class="calc-card">
+                            <h4>Bandwidth (BW)</h4>
+                            <div class="value" id="calc-bw">4 Hz</div>
+                            <div class="status">2 × f<sub>m</sub></div>
+                        </div>
+                        <div class="calc-card">
+                            <h4>Carrier Power (P<sub>c</sub>)</h4>
+                            <div class="value" id="calc-pc">50.00 W</div>
+                            <div class="status">A<sub>c</sub>² / 2R</div>
+                        </div>
+                        <div class="calc-card">
+                            <h4>Total Power (P<sub>t</sub>)</h4>
+                            <div class="value" id="calc-pt">56.25 W</div>
+                            <div class="status">P<sub>c</sub>(1 + m²/2)</div>
+                        </div>
+                        <div class="calc-card">
+                            <h4>Sideband Power (P<sub>sb</sub>)</h4>
+                            <div class="value" id="calc-psb">6.25 W</div>
+                            <div class="status">Total - Carrier</div>
+                        </div>
+                        <div class="calc-card">
+                            <h4>Power Efficiency (η)</h4>
+                            <div class="value" id="calc-eta">11.11%</div>
+                            <div class="status">m² / (2 + m²)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Simulation Panel -->
+                <div class="panel charts-panel">
+                    <h2>Waveform Simulation</h2>
+                    <div class="chart-container">
+                        <canvas id="signalsChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
